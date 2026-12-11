@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: arran4/fork-winget-search@18e1ab3b75cb64e82bcce57e1122f369b3172597
+      - uses: arran4/fork-winget-search@38aba2792cd791c0d76f9d3406b24f9efa36a072
       - name: Verify catalogue output
         run: |
           test -s public/index.html
