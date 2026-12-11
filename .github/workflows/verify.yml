@@ -43,7 +43,16 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $files = @(Get-ChildItem "$env:PACKAGE_ROOT/manifests" -Recurse -Filter '*.yaml' -ErrorAction SilentlyContinue)
           if ($files.Count -eq 0) { Write-Host "No manifests to validate"; exit 0 }
+          winget settings --enable LocalManifestFiles
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($dir in ($files.DirectoryName | Sort-Object -Unique)) {
             winget validate --manifest "$dir"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            winget install --manifest "$dir" --scope user --accept-package-agreements --accept-source-agreements --disable-interactivity
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if ((Get-ChildItem "$dir" -Filter 'arran4.pull-packager.yaml').Count -gt 0) {
+              $env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:PATH"
+              pull-packager help
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
           }
