@@ -1,6 +1,6 @@
 # winget-pkgs
 
-**Bootstrap only — unverified; no scheduled CI or publication enabled.**
+**Bootstrap only — unverified; scheduled CI gated; no publication enabled.**
 
 WinGet manifest collection. This is not yet a WinGet source. Manifest layout: manifests/<first-letter>/<publisher>/<package>/<version>/*.yaml. Validate with winget validate --manifest <directory> on Windows. A REST or supported indexed source is required before users can register it. Official submissions are separate, reviewed upstream PRs.
 
@@ -10,4 +10,4 @@ The manual Pull workflow uses [Pull Packager](https://github.com/arran4/pull-pac
 
 ## Verification
 
-Manual Verify workflow is a starter; native end-to-end verification and publication are tracked in Issues. No automatic jobs while private.
+Manual Verify workflow is a starter; native end-to-end verification and publication are tracked in Issues. The pull job is gated while private. Once public and verified, set repository Actions variable PULL_PACKAGER_ENABLED=true to activate daily 19:00 UTC (05:00 AEST / 06:00 AEDT) pulls. Manual verification remains available.
