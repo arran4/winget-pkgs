@@ -1,13 +1,45 @@
-# winget-pkgs
+# Arran's WinGet manifests
 
-**Candidate verification only; native publication not enabled.**
+Windows Package Manager manifests for applications developed by Arran Ubels, available for general use and personal development environments.
 
-WinGet manifest collection. This is not yet a WinGet source. Manifest layout: manifests/<first-letter>/<publisher>/<package>/<version>/*.yaml. Validate with winget validate --manifest <directory> on Windows. A REST or supported indexed source is required before users can register it. Official submissions are separate, reviewed upstream PRs.
+## Get the manifests
 
-## Synchronisation
+Install or update [WinGet (App Installer)](https://learn.microsoft.com/windows/package-manager/winget/) and Git. Clone this repository:
 
-The manual Pull workflow uses [Pull Packager](https://github.com/arran4/pull-packager) once public and accessible. Edit `.pull-packaging.txtar` to list trusted producer repositories. The workflow stages files and uploads a candidate artifact, without committing or publishing. Review the candidate before enabling a permanent publishing pipeline. No changes to source repositories are needed until explicitly approved.
+```powershell
+git clone https://github.com/arran4/winget-pkgs.git
+cd winget-pkgs
+```
 
-## Verification
+Browse [available manifests](manifests/). The layout groups manifests by publisher, package and version.
 
-Manual verification and package changes on main or PRs run the native validation workflow. The pull workflow stages and verifies candidates using a read-only token. WinGet validates the manifest directories. This does not register a WinGet source. Scheduled jobs are gated while private and until PULL_PACKAGER_ENABLED=true. No publication is enabled.
+**This is currently a manifest collection, not a registered WinGet source.** An online source service is not yet available. You can use local manifests instead.
+
+## Install from a local manifest
+
+Review the manifest files. In an elevated terminal, enable local manifests:
+
+```powershell
+winget settings --enable LocalManifestFiles
+```
+
+Then install from the version directory, for example:
+
+```powershell
+winget validate --manifest .\manifests\a\arran4\pull-packager\0.0.6
+winget install --manifest .\manifests\a\arran4\pull-packager\0.0.6
+```
+
+Use an available version directory rather than assuming the example is the latest. The manifest specifies the upstream archive and checksum.
+
+## Update or remove
+
+Run `git pull --ff-only` and use the newer version directory with `winget upgrade --manifest <directory>` where supported. Remove the package with `winget uninstall --id arran4.pull-packager --exact`. You can disable local manifest installation again using `winget settings --disable LocalManifestFiles` in an elevated terminal.
+
+## Package updates and support
+
+See [update releases](https://github.com/arran4/winget-pkgs/releases), [WinGet installation documentation](https://learn.microsoft.com/windows/package-manager/winget/install), and [application repositories](https://arran4.github.io/). Report manifest problems in [issues](https://github.com/arran4/winget-pkgs/issues).
+
+## Maintainers
+
+[Pull Packager](https://arran4.github.io/pull-packager/) stages multi-file manifests and validates them on Windows before publishing repository changes. Hosting an online WinGet source is a separate task.
