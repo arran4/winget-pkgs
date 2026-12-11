@@ -43,3 +43,7 @@ See [update releases](https://github.com/arran4/winget-pkgs/releases), [WinGet i
 ## Maintainers
 
 [Pull Packager](https://arran4.github.io/pull-packager/) stages multi-file manifests and validates and installs them on Windows before publishing repository changes. Hosting an online WinGet source is a separate task.
+
+## Package catalogue
+
+[Browse the searchable catalogue](https://arran4.github.io/winget-pkgs/) once deployed. It documents local manifests rather than a registered WinGet source. Maintainers can enable Settings → Pages → Source: GitHub Actions; PR previews are downloadable artifacts, and main publishes the site.
