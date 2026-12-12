@@ -45,9 +45,39 @@ jobs:
           if ($files.Count -eq 0) { Write-Host "No manifests to validate"; exit 0 }
           winget settings --enable LocalManifestFiles
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $apps = @{
+            'arran4.flutter-google-datastore' = 'flutter_google_datastore.exe'
+            'arran4.mlocate-explorer' = 'mlocate_explorer.exe'
+            'arran4.lemmy-notify' = 'lemmy_notify.exe'
+            'arran4.send-to-linkwarden' = 'send_to_linkwarden.exe'
+          }
           foreach ($dir in ($files.DirectoryName | Sort-Object -Unique)) {
             winget validate --manifest "$dir"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $versionManifest = @(Get-ChildItem $dir -Filter '*.yaml' | Where-Object { $_.Name -notmatch '\.(installer|locale\.[^.]+)\.yaml$' })
+            if ($versionManifest.Count -ne 1) { throw "Cannot identify package in $dir" }
+            $id = $versionManifest[0].BaseName
+            if ($apps.ContainsKey($id)) {
+              $root = Join-Path $env:RUNNER_TEMP "winget-gui-$id"
+              winget install --manifest "$dir" --scope user --location "$root" --accept-package-agreements --accept-source-agreements --disable-interactivity
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              $executables = @(Get-ChildItem $root -Recurse -File -Filter $apps[$id] -ErrorAction SilentlyContinue)
+              if ($executables.Count -ne 1) { throw "Expected one installed $($apps[$id]) in $root" }
+              $exe = $executables[0]
+              if (-not (Test-Path (Join-Path $exe.DirectoryName 'flutter_windows.dll'))) { throw 'Missing Flutter DLL' }
+              $proc = Start-Process -FilePath $exe.FullName -WorkingDirectory $exe.DirectoryName -PassThru
+              try {
+                Start-Sleep -Seconds 5
+                $proc.Refresh()
+                if ($proc.HasExited) { throw "GUI exited early: $($proc.ExitCode)" }
+              } finally {
+                if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+              }
+              winget uninstall --id "$id" --exact --disable-interactivity
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              continue
+            }
+            if ($id -notin @('arran4.pull-packager','arran4.mvcommon')) { throw "No smoke policy for $id" }
             winget install --manifest "$dir" --scope user --accept-package-agreements --accept-source-agreements --disable-interactivity
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             if ((Get-ChildItem "$dir" -Filter 'arran4.pull-packager.yaml').Count -gt 0) {
