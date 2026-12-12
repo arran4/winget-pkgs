@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.mlocate-explorer"
+PackageVersion: "1.0.8"
+PackageLocale: en-US
+Publisher: "arran4/mlocate_explorer"
+PackageName: "mlocate Explorer"
+License: "BSD-3-Clause"
+ShortDescription: "Browse and search mlocate databases"
+PackageUrl: "https://arran4.github.io/mlocate_explorer/"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

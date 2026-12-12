@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.flutter-google-datastore"
+PackageVersion: "0.1.53"
+InstallerType: inno
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/flutter_google_datastore/releases/download/v0.1.53/flutter_google_datastore-0.1.53-windows-setup.exe"
+    InstallerSha256: 4d3323c0aafd74c226e41befb9c0d3640a9438c8261621dc4a7d06c8b35292c4
+ManifestType: installer
+ManifestVersion: 1.6.0

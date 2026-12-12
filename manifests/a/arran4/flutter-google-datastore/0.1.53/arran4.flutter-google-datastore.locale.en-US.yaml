@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.flutter-google-datastore"
+PackageVersion: "0.1.53"
+PackageLocale: en-US
+Publisher: "arran4/flutter_google_datastore"
+PackageName: "Flutter Google Datastore"
+License: "AGPL-3.0-only"
+ShortDescription: "Browse and edit Google Cloud Datastore entities"
+PackageUrl: "https://github.com/arran4/flutter_google_datastore"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
