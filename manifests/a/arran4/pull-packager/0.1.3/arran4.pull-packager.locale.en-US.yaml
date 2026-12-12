@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.pull-packager"
+PackageVersion: "0.1.3"
+PackageLocale: en-US
+Publisher: "arran4/pull-packager"
+PackageName: "pull-packager"
+License: "AGPL-3.0-only"
+ShortDescription: "Release and pull package definitions"
+PackageUrl: "https://arran4.github.io/pull-packager/"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

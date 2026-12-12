@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.mvcommon"
+PackageVersion: "1.0.11"
+PackageLocale: en-US
+Publisher: "arran4/mvcommon"
+PackageName: "mvcommon"
+License: "GPL-3.0-only"
+ShortDescription: "Tool for moving files into a folder where they have a common prefix"
+PackageUrl: "https://github.com/arran4/mvcommon"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
