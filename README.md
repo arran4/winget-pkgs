@@ -42,7 +42,7 @@ See [update releases](https://github.com/arran4/winget-pkgs/releases), [WinGet i
 
 ## Maintainers
 
-[Pull Packager](https://arran4.github.io/pull-packager/) stages multi-file manifests and validates and installs them on Windows before publishing repository changes. Hosting an online WinGet source is a separate task.
+[Pull Packager](https://arran4.github.io/pull-packager/) stages multi-file manifests and validates manifest sets using WinGet before publishing repository changes; native installer trials are separate. Hosting an online WinGet source is a separate task.
 
 ## Package catalogue
 
