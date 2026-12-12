@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.mlocate-explorer"
+PackageVersion: "1.0.9"
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: "mlocate_explorer.exe"
+    PortableCommandAlias: "mlocate_explorer"
+
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/mlocate_explorer/releases/download/v1.0.9/mlocate_explorer-windows.zip"
+    InstallerSha256: 1d500eedbf135e5ad67451e7e6bc6279520827b68b7954a3b6d945685bc8c450
+ManifestType: installer
+ManifestVersion: 1.6.0

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.pull-packager"
+PackageVersion: "0.1.10"
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: "pull-packager.exe"
+    PortableCommandAlias: "pull-packager"
+
+Dependencies:
+  PackageDependencies:
+    - PackageIdentifier: "GitHub.cli"
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/pull-packager/releases/download/v0.1.10/pull-packager_0.1.10_windows_amd64.zip"
+    InstallerSha256: d1101c52d49a2dab59a719075c9a8a135e562299ceaef91a561e5c4f0f67efce
+  - Architecture: arm64
+    InstallerUrl: "https://github.com/arran4/pull-packager/releases/download/v0.1.10/pull-packager_0.1.10_windows_arm64.zip"
+    InstallerSha256: d7e9e6bc3f330fcd87e0756d4d5283f81926f8a12be8839c08447751583640c4
+ManifestType: installer
+ManifestVersion: 1.6.0

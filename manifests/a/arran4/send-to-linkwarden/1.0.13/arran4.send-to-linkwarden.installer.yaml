@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.send-to-linkwarden"
+PackageVersion: "1.0.13"
+InstallerType: inno
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/send_to_linkwarden/releases/download/v1.0.13/send_to_linkwarden-1.0.13+352-windows-setup.exe"
+    InstallerSha256: 3e40d13b660eeaa6466b9196e0ed9d70b14e4e6d9b957c8fbec51c67ebad3031
+ManifestType: installer
+ManifestVersion: 1.6.0

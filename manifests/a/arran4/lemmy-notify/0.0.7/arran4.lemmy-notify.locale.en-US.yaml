@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.lemmy-notify"
+PackageVersion: "0.0.7"
+PackageLocale: en-US
+Publisher: "arran4/lemmy_notify"
+PackageName: "Lemmy Notify"
+License: "AGPL-3.0-only"
+ShortDescription: "Desktop notifications for Lemmy"
+PackageUrl: "https://github.com/arran4/lemmy_notify"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.lemmy-notify"
+PackageVersion: "0.0.7"
+InstallerType: inno
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/lemmy_notify/releases/download/v0.0.7/lemmy_notify-0.0.7+24-windows-setup.exe"
+    InstallerSha256: 84c5efe795894c8113905e8d206933935bb3bf839dcd9bf5e145c8b6e56a7261
+ManifestType: installer
+ManifestVersion: 1.6.0

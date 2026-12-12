@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.send-to-linkwarden"
+PackageVersion: "1.0.13"
+PackageLocale: en-US
+Publisher: "arran4/send_to_linkwarden"
+PackageName: "Send to Linkwarden"
+License: "GPL-3.0-only"
+ShortDescription: "Send links to a Linkwarden server"
+PackageUrl: "https://arran4.github.io/send_to_linkwarden/"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
