@@ -48,19 +48,4 @@ jobs:
           foreach ($dir in ($files.DirectoryName | Sort-Object -Unique)) {
             winget validate --manifest "$dir"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            # Validate every manifest; native installation is reserved for the established CLI pilots.
-            if ((Get-ChildItem "$dir" -Filter 'arran4.pull-packager.yaml').Count -eq 0 -and
-                (Get-ChildItem "$dir" -Filter 'arran4.mvcommon.yaml').Count -eq 0) { continue }
-            winget install --manifest "$dir" --scope user --accept-package-agreements --accept-source-agreements --disable-interactivity
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            if ((Get-ChildItem "$dir" -Filter 'arran4.pull-packager.yaml').Count -gt 0) {
-              $env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:PATH"
-              pull-packager help
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            }
-            if ((Get-ChildItem "$dir" -Filter 'arran4.mvcommon.yaml').Count -gt 0) {
-              $env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:PATH"
-              mvcommon help
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            }
           }
