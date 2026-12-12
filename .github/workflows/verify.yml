@@ -55,4 +55,9 @@ jobs:
               pull-packager help
               if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             }
+            if ((Get-ChildItem "$dir" -Filter 'arran4.mvcommon.yaml').Count -gt 0) {
+              $env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:PATH"
+              mvcommon help
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
           }
