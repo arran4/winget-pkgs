@@ -46,6 +46,7 @@ jobs:
           winget settings --enable LocalManifestFiles
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($dir in ($files.DirectoryName | Sort-Object -Unique)) {
+            Write-Host "Validating $dir"
             winget validate --manifest "$dir"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }

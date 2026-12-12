@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.header"
+PackageVersion: "0.0.7"
+PackageLocale: en-US
+Publisher: "arran4/header"
+PackageName: "header"
+License: "MIT"
+ShortDescription: "Go CLI and library for extracting, validating, editing and visualizing website metadata, including Open Graph, Twitter Cards, JSON-LD and App Links."
+PackageUrl: "https://arran4.github.io/header/"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
