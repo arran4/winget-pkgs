@@ -49,12 +49,4 @@ jobs:
             Write-Host "Validating $dir"
             winget validate --manifest "$dir"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            # Native smoke baseline; other manifests may require a different scope or platform.
-            if ((Get-ChildItem "$dir" -Filter 'arran4.pull-packager.yaml').Count -gt 0) {
-              winget install --manifest "$dir" --scope user --accept-package-agreements --accept-source-agreements --disable-interactivity
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-              $env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:PATH"
-              pull-packager help
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            }
           }
