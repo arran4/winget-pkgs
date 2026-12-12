@@ -29,8 +29,6 @@ jobs:
           mode: pull
           publish-mode: stage
           target: winget
-      - name: Require mvcommon candidate
-        run: test -n "$(find candidate -iname arran4.mvcommon.yaml -print -quit)"
       - id: candidate
         run: |
           if [[ -n "$(find candidate -type f -print -quit)" ]]; then
