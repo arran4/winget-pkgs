@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.rntocase"
+PackageVersion: "0.3.6"
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: "rntocase.exe"
+    PortableCommandAlias: "rntocase"
+
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/rntocase/releases/download/v0.3.6/rntocase_0.3.6_windows_amd64.zip"
+    InstallerSha256: 8ee1e305c7bbc2ccf8ceda9fd75e624f398952fa12237f2ecc1a621117260665
+  - Architecture: arm64
+    InstallerUrl: "https://github.com/arran4/rntocase/releases/download/v0.3.6/rntocase_0.3.6_windows_arm64.zip"
+    InstallerSha256: 488e294d959a3f7d87a1963054d5a9877d6fbd2f9752e46511ea61d998d073f2
+ManifestType: installer
+ManifestVersion: 1.6.0
