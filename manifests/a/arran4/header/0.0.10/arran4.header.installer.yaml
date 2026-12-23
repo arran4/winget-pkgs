@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.header"
+PackageVersion: "0.0.10"
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: "header.exe"
+    PortableCommandAlias: "header"
+
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/header/releases/download/v0.0.10/header_0.0.10_windows_amd64.zip"
+    InstallerSha256: 3e65f62e8711515df6e31de2df2cd46235cb5e646500c3847d2b431c551e5a40
+  - Architecture: arm64
+    InstallerUrl: "https://github.com/arran4/header/releases/download/v0.0.10/header_0.0.10_windows_arm64.zip"
+    InstallerSha256: 735e2be3d3404842d498e9cf77d693ea406b20bbc658a02b172ab728fc6104c7
+ManifestType: installer
+ManifestVersion: 1.6.0
