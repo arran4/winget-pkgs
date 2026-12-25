@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.gosubc"
+PackageVersion: "0.0.38"
+PackageLocale: en-US
+Publisher: "arran4/go-subcommand"
+PackageName: "gosubc"
+License: "BSD-3-Clause"
+ShortDescription: "Generates dependencyless go command line argument subcommand system"
+PackageUrl: "https://arran4.github.io/go-subcommand/"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

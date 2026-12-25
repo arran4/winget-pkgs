@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.mostcomm"
+PackageVersion: "1.2.12"
+PackageLocale: en-US
+Publisher: "arran4/mostcomm"
+PackageName: "mostcomm"
+License: "MIT"
+ShortDescription: "A cli utility for finding the most common and sorting by length, lines-sets in a text file"
+PackageUrl: "https://github.com/arran4/mostcomm"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

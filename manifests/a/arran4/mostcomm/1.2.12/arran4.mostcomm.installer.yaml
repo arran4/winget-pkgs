@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.mostcomm"
+PackageVersion: "1.2.12"
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: "mostcomm.exe"
+    PortableCommandAlias: "mostcomm"
+
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/mostcomm/releases/download/v1.2.12/mostcomm_1.2.12_windows_amd64.zip"
+    InstallerSha256: 97935fc6e108cdbd4aae0cf360750c6cf340f56e19bfdd531e3bc8dfeff59574
+  - Architecture: arm64
+    InstallerUrl: "https://github.com/arran4/mostcomm/releases/download/v1.2.12/mostcomm_1.2.12_windows_arm64.zip"
+    InstallerSha256: c6f44937505d970ca1905c47216c9fd955d795abe6170c2b974042008d132328
+ManifestType: installer
+ManifestVersion: 1.6.0
