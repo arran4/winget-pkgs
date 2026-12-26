@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.directoryGrouperBySize"
+PackageVersion: "1.0.4"
+PackageLocale: en-US
+Publisher: "arran4/directoryGrouperBySize"
+PackageName: "directoryGrouperBySize"
+License: "MIT"
+ShortDescription: "Group directory listings into sets that fit fixed-size storage"
+PackageUrl: "https://github.com/arran4/directoryGrouperBySize"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
