@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.g2"
+PackageVersion: "0.0.116"
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: "g2.exe"
+    PortableCommandAlias: "g2"
+
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/g2/releases/download/v0.0.116/g2_0.0.116_windows_amd64.zip"
+    InstallerSha256: aac525ee313fa80c33c0ea0b7e973d611cf3d6d8333b88bfd49c8b50e16be417
+  - Architecture: arm64
+    InstallerUrl: "https://github.com/arran4/g2/releases/download/v0.0.116/g2_0.0.116_windows_arm64.zip"
+    InstallerSha256: 6122704441ae41b0025b9f28357dfe34ab3ef5bf7b472f286203c0583a8e44ae
+ManifestType: installer
+ManifestVersion: 1.6.0

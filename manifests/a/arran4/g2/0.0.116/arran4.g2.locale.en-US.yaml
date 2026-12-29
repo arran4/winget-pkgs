@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: "arran4.g2"
+PackageVersion: "0.0.116"
+PackageLocale: en-US
+Publisher: "arran4/g2"
+PackageName: "g2"
+License: "GPL-2.0-only"
+ShortDescription: "g2 Gentoo Tools"
+PackageUrl: "https://arran4.github.io/g2/"
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
