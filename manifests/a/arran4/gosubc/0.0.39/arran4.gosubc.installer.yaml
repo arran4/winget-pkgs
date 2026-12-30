@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: "arran4.gosubc"
+PackageVersion: "0.0.39"
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: "gosubc.exe"
+    PortableCommandAlias: "gosubc"
+
+Installers:
+  - Architecture: x64
+    InstallerUrl: "https://github.com/arran4/go-subcommand/releases/download/v0.0.39/gosubc_0.0.39_windows_amd64.zip"
+    InstallerSha256: 0423f12339f580b914af1b4412e64c1b95f64dfd48271dbfa0a9fefac88bcd06
+  - Architecture: arm64
+    InstallerUrl: "https://github.com/arran4/go-subcommand/releases/download/v0.0.39/gosubc_0.0.39_windows_arm64.zip"
+    InstallerSha256: 3b567ee4440fe0061e592b63f82ddc223a8e31a7b75edc7c0b2a4bc1ca67432a
+ManifestType: installer
+ManifestVersion: 1.6.0
